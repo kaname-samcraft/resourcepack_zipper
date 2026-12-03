@@ -23,7 +23,7 @@ runs:
       FILE=$NAME
 
       #ディスクリプションにバージョンを含める
-      jq --arg ver "\n$VERSION" '.pack.description${{inputs.version_path}} = $ver' pack.mcmeta > tmp.mcmeta && mv tmp.mcmeta pack.mcmeta
+      jq --arg ver "$VERSION" '.pack.description${{inputs.version_path}} += "\n" + $ver' pack.mcmeta > tmp.mcmeta && mv tmp.mcmeta pack.mcmeta
 
       #zipファイル生成
       [ -f "$FILE.zip" ] && rm "$FILE.zip"
