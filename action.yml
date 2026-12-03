@@ -17,8 +17,6 @@ runs:
     run: |
 
       #変数の用意
-      set -x
-      
       LATEST=${{inputs.latest_name}}
       NAME=${GITHUB_REPOSITORY#*/}
       VERSION=$GITHUB_REF_NAME
